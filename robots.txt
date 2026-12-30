@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Sitemap: https://emaar-muscat-united.pages.dev/sitemap.xml
+
+
+
+
