@@ -28,3 +28,5 @@ window.addStaff=function(){api('staff_profiles',{method:'POST',body:JSON.stringi
 window.saveContent=function(k){api('site_content?key=eq.'+encodeURIComponent(k),{method:'PATCH',body:JSON.stringify({value_ar:document.getElementById('ca-'+k).value,value_en:document.getElementById('ce-'+k).value,updated_at:new Date().toISOString()})}).then(function(){show('content')})};
 window.delRow=function(tb,id,k){api(tb+'?id=eq.'+id,{method:'DELETE'}).then(function(){show(k)})};
 </script></body></html>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@dawod/thmanyah-font-web/index.css"><style>*{font-family:'Thmanyah Sans',system-ui,sans-serif!important}h1,h2,h3{font-family:'Thmanyah Serif Display','Thmanyah Sans',serif!important}</style>
+</style>
