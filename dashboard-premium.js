@@ -11,7 +11,7 @@ const css=document.createElement('style');css.textContent=`
 body{font-family:'Thmanyah','IBM Plex Sans Arabic',system-ui,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(201,162,75,.20),transparent 60%),radial-gradient(800px 600px at -10% 30%,rgba(18,80,130,.45),transparent 60%),linear-gradient(160deg,#051423,#071a2e 55%,#04101e)!important;color:var(--ink)}
 @media(min-width:1024px){header,main{margin-inline-start:272px!important}main{max-width:1440px!important;padding:22px clamp(16px,3vw,38px) 70px!important}}
 header{backdrop-filter:blur(14px);background:rgba(5,20,35,.78)!important;border-bottom:1px solid var(--line)}
-.hero,.stats,.tabs{display:none!important}
+.hero,.stats,.tabs,#tabs{display:none!important}
 #emu-side{position:fixed;inset-block:0;inset-inline-start:0;width:272px;z-index:60;padding:24px 18px;background:linear-gradient(180deg,rgba(9,34,58,.97),rgba(4,16,30,.98));border-inline-end:1px solid var(--line);overflow:auto;box-shadow:20px 0 50px rgba(0,0,0,.35)}
 #emu-side .brand{font-size:21px;font-weight:800;line-height:1.35;color:#fff}#emu-side .brand b{color:var(--gold2)}#emu-side .tag{color:var(--mut);font-size:12px;margin:6px 0 20px}
 #emu-side nav{display:grid;gap:6px}#emu-side button{display:flex;gap:10px;align-items:center;width:100%;text-align:start;background:transparent;color:#d7e5f2;border:1px solid transparent;border-radius:14px;padding:11px 13px;font:inherit;font-size:14.5px;cursor:pointer;transition:.25s}
@@ -46,12 +46,12 @@ const navItems=[['overview','◈'],['leads','✉'],['props','⌂'],['crm','◎']
 const side=document.createElement('aside');side.id='emu-side';document.body.append(side);
 function renderSide(){side.innerHTML='<div class="brand">إعمار <b>مسقط</b> المتحدة<br><span style="font-size:13px;color:var(--mut)">EMAAR MUSCAT UNITED</span></div><div class="tag"><span class="live-dot"></span> '+t('live')+' · <span id="emu-clock"></span></div><nav>'+navItems.map(([k,i],x)=>'<button data-go="'+k+'" class="'+(x?'':'on')+'"><span class="ico">'+i+'</span><span>'+t(k)+'</span></button>').join('')+'</nav>';$$('#emu-side button').forEach(b=>b.onclick=()=>go(b.dataset.go,b))}
 function headingEl(words){return $$('main h2,main h3').find(h=>words.some(w=>h.textContent.includes(w)))}
-function go(k,btn){$$('#emu-side button').forEach(b=>b.classList.toggle('on',b===btn));const tabs=$$('.tabs button');const tabIdx={leads:0,invoices:2,reviews:3,staff:4,texts:5,audit:6};
+function go(k,btn){$$('#emu-side button').forEach(b=>b.classList.toggle('on',b===btn));const tabs=$$('.tabs button,#tabs button');const tabIdx={leads:0,invoices:2,reviews:3,staff:4,texts:5,audit:6};
  if(k==='overview'){window.scrollTo({top:0,behavior:'smooth'});return}
  const heads={props:['العقارات والأسعار','Edit properties'],crm:['CRM ·','تصنيف ومتابعة'],journey:['رحلات العملاء','Client journeys'],account:['حساب المالك','Owner account']};
  if(heads[k]){const h=headingEl(heads[k]);(h?.closest('section')||h)?.scrollIntoView({behavior:'smooth'});return}
- if(tabIdx[k]!=null&&tabs[tabIdx[k]]){tabs[tabIdx[k]].click();setTimeout(()=>$('#panel')?.scrollIntoView({behavior:'smooth'}),120)}}
-const main=$('main');const ov=document.createElement('section');ov.id='emu-ov';main.prepend(ov);
+ if(tabIdx[k]!=null&&tabs[tabIdx[k]]){tabs[tabIdx[k]].click();setTimeout(()=>$('#panel,#view')?.scrollIntoView({behavior:'smooth'}),120)}}
+let ov=document.createElement('section');ov.id='emu-ov';
 function shell(){ov.innerHTML='<div class="emu-hero"><div><h2>'+t('hello')+' 👋</h2><p>'+t('sub')+'</p><p><span class="live-dot"></span> '+t('live')+' · '+t('updated')+': <b id="emu-upd">—</b></p></div><div class="emu-tools"><input id="emu-q" type="search" placeholder="'+t('search')+'"><button class="chip" id="emu-refresh">↻ '+t('refresh')+'</button></div></div><div class="emu-tools" style="margin-bottom:16px">'+['all','serious','hesitant','pending','paid'].map((k,i)=>'<button class="chip emu-f '+(i?'':'on')+'" data-f="'+k+'">'+t(k)+'</button>').join('')+'<span style="flex:1"></span>'+[7,30].map(d=>'<button class="chip emu-r '+(d===range?'on':'')+'" data-r="'+d+'">'+d+' '+t('days')+'</button>').join('')+'</div><div class="emu-grid" id="emu-grid"></div>';
  $('#emu-refresh').onclick=()=>load(true);$('#emu-q').oninput=e=>filter(e.target.value);
  $$('.emu-f').forEach(b=>b.onclick=()=>{$$('.emu-f').forEach(x=>x.classList.toggle('on',x===b));filter($('#emu-q').value,b.dataset.f)});
@@ -80,7 +80,7 @@ function draw(){const g=$('#emu-grid');if(!g)return;const leads=data.leads||[],p
  $$('[data-kpi]',g).forEach(el=>count(el,+el.dataset.kpi))}
 async function load(manual){const names=['leads','properties','invoices','reviews','visitor_events'];const res=await Promise.all(names.map(table));names.forEach((n,i)=>{if(res[i])data[n]=res[i]});draw();const u=$('#emu-upd');if(u)u.textContent=new Date().toLocaleTimeString(lang==='ar'?'ar-OM':'en-GB');if(manual)ov.scrollIntoView({behavior:'smooth'})}
 function reveal(){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.08});$$('main>section,main .card').forEach(el=>{if(el.id!=='emu-ov'){el.classList.add('emu-reveal');io.observe(el)}})}
-function init(){lang=document.documentElement.lang==='en'?'en':'ar';renderSide();shell();draw();load();reveal();setInterval(()=>{const c=$('#emu-clock');if(c)c.textContent=new Date().toLocaleTimeString(lang==='ar'?'ar-OM':'en-GB')},1000);clearInterval(timer);timer=setInterval(()=>{if(!document.hidden)load()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()})}
+function init(){const m=$('main')||$('#app');if(!m||!$('.tabs,#tabs')){setTimeout(init,400);return}if(!ov.isConnected)m.prepend(ov);lang=document.documentElement.lang==='en'?'en':'ar';renderSide();shell();draw();load();reveal();setInterval(()=>{const c=$('#emu-clock');if(c)c.textContent=new Date().toLocaleTimeString(lang==='ar'?'ar-OM':'en-GB')},1000);clearInterval(timer);timer=setInterval(()=>{if(!document.hidden)load()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()})}
 new MutationObserver(()=>{const nl=document.documentElement.lang==='en'?'en':'ar';if(nl!==lang){lang=nl;renderSide();shell();draw()}}).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(init,350));else setTimeout(init,350);
 })();
