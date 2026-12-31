@@ -293,3 +293,21 @@ setInterval(fix,1200);setTimeout(fix,700);
 })();
 
 (function(){function fix(){if(!document.getElementById('df-style4')){var st=document.createElement('style');st.id='df-style4';st.textContent='#app section:has(img[alt*="كورنيش"]),#app div:has(>div>img[alt*="كورنيش"]){display:none!important}';document.head.appendChild(st);}document.querySelectorAll('.df-chip').forEach(function(c){if(c.textContent.length>48)c.textContent=c.textContent.slice(0,48)+'…';});}setInterval(fix,1200);setTimeout(fix,800);})();
+
+(function(){
+var P=[['المساحة m²','Area (m²)'],['الغرف','Bedrooms'],['المواقف','Parking'],['السعر (ر.ع)','Price (OMR)'],['قيمة الخصم','Discount value'],['بداية العرض','Offer start'],['نهاية العرض','Offer end'],['البريد','Email'],['نوع العقار','Property type'],['المنطقة','Area'],['التوقيت','Timing'],['التمويل','Financing'],['أسئلته','Their questions'],['الخطوة التالية','Next step'],['موعد المتابعة','Follow-up date'],['إضافة وتصنيف','Add & classify'],['إضافة عميلين تجريبيين (جاد + متردد)','Add two sample customers'],['حذف التجريبيين','Delete samples'],['لا عملاء بعد.','No customers yet.'],['قائمة الرسائل المجدولة','Scheduled messages'],['إضافة شهادة عميل حقيقية','Add a real customer testimonial'],['نص الشهادة','Testimonial text'],['نشر الشهادة','Publish testimonial'],['الاسم','Name'],['الرئيسية','Home'],['تعديل العقارات والأسعار والعروض','Edit properties, prices & offers'],['تصنيف ومتابعة العملاء','Customer classification & follow-up'],['إعدادات حساب المالك','Owner account settings'],['رحلات العملاء','Customer Journeys'],['حفظ ونشر','Save & publish'],['إعادة القيم التوضيحية','Reset'],['العقار','Property'],['تفعيل العرض','Offer active'],['الحمامات','Bathrooms']];
+var M={};P.forEach(function(p){M[p[0]]=p;M[p[1]]=p;});
+function lang(){var l='';try{l=localStorage.getItem('emu-lang')||'';}catch(e){}return (l||document.documentElement.lang||'ar').indexOf('en')===0?'en':'ar';}
+function fix(){
+var img=document.querySelector('#app img');
+if(img){var el=img;for(var i=0;i<4&&el.parentElement;i++){el=el.parentElement;if(/SECURE OWNER|دخول آمن/.test(el.textContent)){el.style.display='none';break;}}}
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);
+ns.forEach(function(n){var p=n.parentElement;if(!p||p.closest('script,style,textarea'))return;var s=n.nodeValue.trim();if(M[s])n.nodeValue=n.nodeValue.replace(s,lang()==='en'?M[s][1]:M[s][0]);
+if(lang()==='en'&&/مشترٍ جاد/.test(s))n.nodeValue='Serious = a ready buyer; hesitant = needs guidance and follow-up. Readiness is scored automatically and can be adjusted.';
+if(lang()==='en'&&/لا رسائل مجدولة/.test(s))n.nodeValue='No scheduled messages. Sending requires the owner to connect an email provider.';});
+var sel=document.querySelector('#emuEditor select');
+if(sel){var names=Array.prototype.map.call(sel.options,function(o){return o.textContent.replace(/^\s*\d+\s*—\s*/,'').trim();});
+document.querySelectorAll('article').forEach(function(a){if(/OMR/.test(a.textContent)){var i=0,w2=document.createTreeWalker(a,NodeFilter.SHOW_TEXT),ns2=[];while(w2.nextNode())ns2.push(w2.currentNode);ns2.forEach(function(n){if(n.nodeValue.trim()==='—'&&names[i])n.nodeValue=names[i++];});}});}
+}
+setInterval(fix,1200);setTimeout(fix,900);
+})();
