@@ -102,3 +102,6 @@ body{padding-bottom:96px!important}
 a[href*="wa.me"],a[href*="whatsapp"]{max-width:52px;max-height:52px}
 .wa-float,.float-wa{bottom:calc(92px + env(safe-area-inset-bottom))!important;inset-inline-end:14px!important;width:50px!important;height:50px!important}
 }
+/* Stable language button: one label, fixed width, Arabic letters stay joined */
+.emu-lang,#emu-lang-btn,#lang{width:78px!important;min-width:78px!important;max-width:78px!important;height:38px!important;min-height:38px!important;padding:0!important;box-sizing:border-box!important;letter-spacing:0!important;white-space:nowrap!important;overflow:visible!important;text-align:center!important;line-height:38px!important;flex:0 0 78px!important;unicode-bidi:isolate!important}
+@media(max-width:640px){header.top .wrap{padding-inline-end:102px!important}}
