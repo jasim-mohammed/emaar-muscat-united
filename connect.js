@@ -24,3 +24,5 @@
 
 ;(function(){var l=document.querySelector('link[href^="/premium.css"]');if(l)l.href='/premium.css?v=3';})();
 
+;(function(){var l=document.querySelector('link[href^="/premium.css"]');if(l)l.href='/premium.css?v=4';var s=document.createElement('script');s.src='/premium.js?v=4';s.defer=true;document.head.appendChild(s);})();
+
