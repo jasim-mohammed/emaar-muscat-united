@@ -259,3 +259,22 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+
+/* Refinements */
+(function(){
+var A={'العنوان عربي':['العنوان بالعربية','Title (Arabic)'],'Title EN':['العنوان بالإنجليزية','Title (English)'],'الحالة عربي':['الحالة بالعربية','Status (Arabic)'],'Status EN':['الحالة بالإنجليزية','Status (English)'],'النوع عربي':['النوع بالعربية','Type (Arabic)'],'Type EN':['النوع بالإنجليزية','Type (English)'],'المنطقة عربي':['المنطقة بالعربية','Area (Arabic)'],'Area EN':['المنطقة بالإنجليزية','Area (English)'],'الطابق عربي':['الطابق بالعربية','Floor (Arabic)'],'Floor EN':['الطابق بالإنجليزية','Floor (English)'],'نوع السعر عربي':['نوع السعر بالعربية','Price type (Arabic)'],'Price type EN':['نوع السعر بالإنجليزية','Price type (English)'],'المميزات عربي':['المميزات بالعربية','Features (Arabic)'],'Features EN':['المميزات بالإنجليزية','Features (English)'],'الوصف عربي':['الوصف بالعربية','Description (Arabic)'],'Description EN':['الوصف بالإنجليزية','Description (English)'],'نوع الخصم percent/amount':['نوع الخصم (نسبة أو مبلغ)','Discount type (percent or amount)'],'click':['نقرة','Click'],'section_view':['مشاهدة قسم','Section Viewed'],'Home':['الرئيسية','Home'],'الطلبات CRM':['طلبات العملاء','Customer Requests']};
+function lang(){var l='';try{l=localStorage.getItem('emu-lang')||'';}catch(e){}return (l||document.documentElement.lang||'ar').indexOf('en')===0?'en':'ar';}
+function fix(){
+if(!document.getElementById('df-style2')){var st=document.createElement('style');st.id='df-style2';st.textContent='img{max-height:300px!important;object-fit:cover;width:100%}article *,section *{overflow:visible!important}article{line-height:1.5}';document.head.appendChild(st);}
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);
+ns.forEach(function(n){var p=n.parentElement;if(!p||p.closest('script,style,textarea'))return;var s=n.nodeValue.trim();if(!s)return;
+if(A[s]){n.nodeValue=n.nodeValue.replace(s,lang()==='en'?A[s][1]:A[s][0]);return;}
+if(/Supabase/.test(s)&&!p.closest('label'))n.nodeValue=n.nodeValue.replace(/Supabase/g,lang()==='en'?'the system':'النظام');
+if(/·\s*\{\}\s*$/.test(s))n.nodeValue=n.nodeValue.replace(/\s*·\s*\{\}\s*$/,'');});
+document.querySelectorAll('option').forEach(function(o){var s=o.textContent;if(s.indexOf(' / ')>-1){var parts=s.split(' / ');var num=(parts[0].match(/^\s*\d+\s*—\s*/)||[''])[0];var ar=parts[0].replace(/^\s*\d+\s*—\s*/,'').trim();o.textContent=num+(lang()==='en'?parts[1].trim():ar);}});
+var sel=document.querySelector('#emuEditor select');
+if(sel){var names=Array.prototype.map.call(sel.options,function(o){return o.textContent.replace(/^\s*\d+\s*—\s*/,'').trim();});
+document.querySelectorAll('article').forEach(function(a){var h=a.querySelector('h3');if(h&&/العقارات والأسعار|Properties and Prices/.test(h.textContent)){var i=0,w2=document.createTreeWalker(a,NodeFilter.SHOW_TEXT),ns2=[];while(w2.nextNode())ns2.push(w2.currentNode);ns2.forEach(function(n){if(n.nodeValue.trim()==='—'&&names[i])n.nodeValue=names[i++];});}});}
+}
+setInterval(fix,1200);setTimeout(fix,600);
+})();
