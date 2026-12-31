@@ -41,3 +41,6 @@
 
 ;(function(){var s=document.createElement('script');s.src='/trust.js?v=1';s.defer=true;document.head.appendChild(s);})();
 
+
+;(function(){var s=document.createElement('script');s.src='/tracking.js?v=1';s.defer=true;document.head.appendChild(s);})();
+
