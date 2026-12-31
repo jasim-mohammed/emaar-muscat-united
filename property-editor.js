@@ -7,7 +7,7 @@
 if(!/admin/.test(location.pathname))return;
 var F=[['titleAr','العنوان عربي','text'],['titleEn','Title EN','text'],['statusAr','الحالة عربي','text'],['statusEn','Status EN','text'],['typeAr','النوع عربي','text'],['typeEn','Type EN','text'],['areaAr','المنطقة عربي','text'],['areaEn','Area EN','text'],['m2','المساحة m²','number'],['rooms','الغرف','number'],['baths','الحمامات','number'],['floorAr','الطابق عربي','text'],['floorEn','Floor EN','text'],['parking','المواقف','number'],['price','السعر (ر.ع)','number'],['perAr','نوع السعر عربي','text'],['perEn','Price type EN','text'],['featAr','المميزات عربي','text'],['featEn','Features EN','text'],['descAr','الوصف عربي','text'],['descEn','Description EN','text'],['discountType','نوع الخصم percent/amount','text'],['discountValue','قيمة الخصم','number'],['offerStart','بداية العرض','datetime-local'],['offerEnd','نهاية العرض','datetime-local']];
 function loggedIn(){var t=document.body?document.body.innerText:'';return /تسجيل الخروج|خروج|Logout|Sign out|لوحة التحكم|Dashboard/.test(t)&&!/مرحبًا بعودتك/.test(t)||Object.keys(localStorage).some(function(k){return /supabase.*auth|sb-.*-auth-token/.test(k)})}
-function session(){for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/sb-.*-auth-token/.test(k)){try{var v=JSON.parse(localStorage.getItem(k));return v.access_token||(v.currentSession&&v.currentSession.access_token)}catch(e){}}}return null}
+function session(){var t0=localStorage.getItem('emu-tok');if(t0)return t0;for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(/sb-.*-auth-token/.test(k)){try{var v=JSON.parse(localStorage.getItem(k));return v.access_token||(v.currentSession&&v.currentSession.access_token)}catch(e){}}}return null}
 function sb(){return{url:(localStorage.getItem('emu_supabase_url')||'').replace(/\/$/,''),key:localStorage.getItem('emu_supabase_anon')||''}}
 function build(){
  if(document.getElementById('emuEditor')||!window.EMU_PROPERTIES||!loggedIn())return;
@@ -71,3 +71,32 @@ function build(){
 }
 setInterval(build,1500);build();
 })();
+;(function(){'use strict';if(!/admin/.test(location.pathname))return;
+var SB='https://klumiektwcgwrlkaebsx.supabase.co';
+localStorage.setItem('emu_supabase_url',SB);
+fetch('/connect.js').then(function(r){return r.text()}).then(function(t){var m=/sb_publishable_[A-Za-z0-9_-]+/.exec(t);if(m)localStorage.setItem('emu_supabase_anon',m[0]);}).catch(function(){});
+function box(){if(document.getElementById('emuSignup')||localStorage.getItem('emu-tok'))return;
+ if(!/مرحبًا بعودتك|Welcome back/.test(document.body.innerText))return;
+ var d=document.createElement('section');d.id='emuSignup';
+ d.style.cssText='max-width:520px;margin:20px auto;padding:20px;background:#0d2a3f;color:#f7f1de;border:1px solid #c2a05a;border-radius:18px;text-align:center';
+ d.innerHTML='<h3>إنشاء حساب المالك للمعاينة · Create owner preview account</h3><p>بريد قصير سهل التذكر، وكلمة المرور تختارها بنفسك هنا ولا تُكتب في المحادثة.<br>Short memorable email; choose your password here — never in chat.</p>'
+ +'<label style="display:block;margin:10px">البريد · Email<input id="emuSuEmail" type="email" value="owner@emu.om" style="width:100%;padding:12px;border-radius:10px"></label>'
+ +'<label style="display:block;margin:10px">كلمة المرور · Password<input id="emuSuPass" type="password" autocomplete="new-password" style="width:100%;padding:12px;border-radius:10px"></label>'
+ +'<button id="emuSuBtn" style="background:#c2a05a;border:0;padding:13px 28px;border-radius:999px;font-weight:800;cursor:pointer">إنشاء الحساب · Create account</button><p id="emuSuMsg" role="status"></p>';
+ document.body.appendChild(d);
+ d.querySelector('#emuSuBtn').addEventListener('click',function(){
+  var email=d.querySelector('#emuSuEmail').value.trim(),pass=d.querySelector('#emuSuPass').value,msg=d.querySelector('#emuSuMsg');
+  var key=localStorage.getItem('emu_supabase_anon')||'';
+  if(!key){msg.textContent='جارٍ تجهيز الاتصال، حاول بعد ثوانٍ. Preparing connection, retry in a few seconds.';return;}
+  msg.textContent='جارٍ إنشاء الحساب… Creating account…';
+  fetch(SB+'/auth/v1/signup',{method:'POST',headers:{apikey:key,'Content-Type':'application/json'},body:JSON.stringify({email:email,password:pass,data:{role:'owner',name:'Owner'}})})
+  .then(function(r){return r.text().then(function(t){var j={};try{j=JSON.parse(t)}catch(e){}
+   if(!r.ok){msg.textContent='Supabase: '+r.status+' '+t.slice(0,220);return;}
+   var tok=j.access_token,user=j.user||j;
+   if(tok){localStorage.setItem('emu-tok',tok);
+    fetch(SB+'/rest/v1/staff_profiles',{method:'POST',headers:{apikey:key,Authorization:'Bearer '+tok,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({user_id:user.id,email:email,name:'Owner',role:'owner'})}).catch(function(){});
+    msg.textContent='أُنشئ الحساب وسُجّل دخولك. حدّث الصفحة لفتح اللوحة. Account created and signed in — refresh to open the dashboard.';
+   }else{msg.textContent='أُنشئ الحساب. إن طلب Supabase توثيق البريد، فعّل إيقاف تأكيد البريد في إعدادات Auth أو وثّق من لوحة Supabase، ثم سجّل الدخول. Account created; if email confirmation is required, disable it in Supabase Auth settings or confirm there, then sign in.';}
+  })}).catch(function(e){msg.textContent='Error: '+e.message});
+ });}
+setInterval(box,1500);box();})();
