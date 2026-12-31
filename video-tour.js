@@ -102,3 +102,4 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+;(function(){var s=document.createElement('style');s.textContent='.video-slot>*:not(video):not(.tour-overlay){display:none!important}.tour-note{color:#f0e6cc!important}.video-slot{height:auto!important;min-height:0!important}';document.head.appendChild(s);})();
