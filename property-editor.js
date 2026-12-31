@@ -80,7 +80,7 @@ function box(){if(document.getElementById('emuSignup')||localStorage.getItem('em
  var d=document.createElement('section');d.id='emuSignup';
  d.style.cssText='max-width:520px;margin:20px auto;padding:20px;background:#0d2a3f;color:#f7f1de;border:1px solid #c2a05a;border-radius:18px;text-align:center';
  d.innerHTML='<h3>إنشاء حساب المالك للمعاينة · Create owner preview account</h3><p>بريد قصير سهل التذكر، وكلمة المرور تختارها بنفسك هنا ولا تُكتب في المحادثة.<br>Short memorable email; choose your password here — never in chat.</p>'
- +'<label style="display:block;margin:10px">البريد · Email<input id="emuSuEmail" type="email" value="owner@emaar-muscat-united.pages.dev" style="width:100%;padding:12px;border-radius:10px"></label>'
+ +'<label style="display:block;margin:10px">البريد · Email<input id="emuSuEmail" type="email" value="emu@black4me.com" style="width:100%;padding:12px;border-radius:10px"></label>'
  +'<label style="display:block;margin:10px">كلمة المرور · Password<input id="emuSuPass" type="password" autocomplete="new-password" style="width:100%;padding:12px;border-radius:10px"></label>'
  +'<button id="emuSuBtn" style="background:#c2a05a;border:0;padding:13px 28px;border-radius:999px;font-weight:800;cursor:pointer">إنشاء الحساب · Create account</button><p id="emuSuMsg" role="status"></p>';
  document.body.appendChild(d);
