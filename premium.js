@@ -305,7 +305,7 @@ document.addEventListener('click',function(){[80,450,1100].forEach(function(ms){
 (function(){if(window.__emuLang13)return;window.__emuLang13=1;
 function lang(){try{var s=localStorage.getItem('emu-lang')||localStorage.getItem('emu_lang');if(s==='en'||s==='ar')return s;}catch(e){}return /^en/i.test(document.documentElement.lang||'')?'en':'ar';}
 function fix(){var want=lang()==='en'?'\u0627\u0644\u0639\u0631\u0628\u064a\u0629':'EN';document.querySelectorAll('#emu-lang-btn,.emu-lang').forEach(function(b){b.classList.add('emu-lang');b.setAttribute('translate','no');b.setAttribute('aria-label',want==='EN'?'Switch to English':'Switch to Arabic');if(b.textContent!==want)b.textContent=want;});}
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#emu-lang-btn,.emu-lang');if(!b)return;var next=lang()==='en'?'ar':'en';try{localStorage.setItem('emu_lang',next);localStorage.setItem('emu-lang',next);}catch(err){}setTimeout(fix,0);setTimeout(fix,120);},true);
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#emu-lang-btn,.emu-lang');if(!b)return;setTimeout(function(){try{localStorage.setItem('emu_lang',lang());}catch(err){}fix();},0);setTimeout(fix,150);});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);fix();[50,300,900,2000].forEach(function(ms){setTimeout(fix,ms);});
 new MutationObserver(function(){fix();}).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['lang','dir']});})();
 
