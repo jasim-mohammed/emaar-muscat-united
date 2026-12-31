@@ -36,3 +36,6 @@ header.top .brand,header.top .brand b{color:var(--cream)!important}
 @media(max-width:900px){.owner-float{display:none!important}.hero-inner{padding-bottom:118px!important}body{padding-bottom:92px}}
 
 
+.brand b,header .brand span,header .brand strong{color:#f7f1e5!important}.brand small{color:#e6c87a!important}
+@media(max-width:900px){a[href$="admin.html"],a[href="/admin"],.owner-float{display:none!important}}
+body:has(input[type="password"]) .card{max-width:520px;margin:7vh auto!important}
