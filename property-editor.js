@@ -75,7 +75,7 @@ setInterval(build,1500);build();
 var SB='https://klumiektwcgwrlkaebsx.supabase.co';
 localStorage.setItem('emu_supabase_url',SB);
 fetch('/connect.js').then(function(r){return r.text()}).then(function(t){var m=/sb_publishable_[A-Za-z0-9_-]+/.exec(t);if(m)localStorage.setItem('emu_supabase_anon',m[0]);}).catch(function(){});
-function box(){if(document.getElementById('emuSignup')||localStorage.getItem('emu-tok'))return;
+function box(){return;/* single login only: no create-account form */if(document.getElementById('emuSignup')||localStorage.getItem('emu-tok'))return;
  if(!/مرحبًا بعودتك|Welcome back/.test(document.body.innerText))return;
  var d=document.createElement('section');d.id='emuSignup';
  d.style.cssText='max-width:520px;margin:20px auto;padding:20px;background:#0d2a3f;color:#f7f1de;border:1px solid #c2a05a;border-radius:18px;text-align:center';
