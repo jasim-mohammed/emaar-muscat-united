@@ -84,3 +84,5 @@ function init(){lang=document.documentElement.lang==='en'?'en':'ar';renderSide()
 new MutationObserver(()=>{const nl=document.documentElement.lang==='en'?'en':'ar';if(nl!==lang){lang=nl;renderSide();shell();draw()}}).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(init,350));else setTimeout(init,350);
 })();
+/* Bridge the admin's own session token (emu-tok) for live Supabase reads, and use the site's Thmanyah Sans. */
+(()=>{const sync=()=>{try{const e=localStorage.getItem('emu-tok');if(e)localStorage.setItem('sb-emu-auth-token',JSON.stringify({access_token:e}))}catch(x){}};sync();setInterval(sync,4000);const s=document.createElement('style');s.textContent="body,#emu-side,#emu-ov{font-family:'Thmanyah Sans','Thmanyah',system-ui,sans-serif!important}";document.head.append(s)})();
