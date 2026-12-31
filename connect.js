@@ -35,3 +35,6 @@
 
 ;(function(){if(document.querySelector('script[src^="/video-tour.js"]'))return;var s=document.createElement('script');s.src='/video-tour.js?v=2';s.defer=true;document.head.appendChild(s);})();
 
+
+;(function(){if(document.querySelector('script[src^="/property-data.js"]'))return;var s=document.createElement('script');s.src='/property-data.js?v=1';s.defer=true;document.head.appendChild(s);})();
+
