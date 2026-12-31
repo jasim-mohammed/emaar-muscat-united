@@ -90,7 +90,7 @@ document.addEventListener('click',function(e){
  else track('click',{text:txt,href:href});
 },true);
 document.addEventListener('change',function(e){var t=e.target;
- if(t&&(t.tagName==='SELECT'||t.type==='search'||t.type==='text'))track('choice',{name:t.name||t.id||'',value:String(t.value||'').slice(0,80)});},true);
+ if(t&&t.type!=='password'&&t.type!=='email'&&t.type!=='tel'&&!/pass|pwd|secret|token/i.test(t.name||t.id||'')&&(t.tagName==='SELECT'||t.type==='search'))track('choice',{name:t.name||t.id||'',value:String(t.value||'').slice(0,80)});},true);
 window.addEventListener('hashchange',function(){setTimeout(propertyDetail,120)});
 function init(){consentBanner();offersTab();propertyDetail();adminJourneys();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
