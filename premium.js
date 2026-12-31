@@ -136,3 +136,18 @@ function fix(){
 var deb;new MutationObserver(function(){clearTimeout(deb);deb=setTimeout(fix,300);}).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-label','placeholder','alt','title','dir','lang']});
 document.addEventListener('click',function(){[80,400,1000,2000].forEach(function(ms){setTimeout(fix,ms);});},true);
 })();
+/* v7: settle-pass every second so late translator passes cannot leave garbles. */
+(function(){
+if(window.__emuFix7)return;window.__emuFix7=1;
+function en(){var d=document.documentElement;return d.dir==='ltr'||/^en/i.test(d.lang||'');}
+function clean(s){if(!s)return s;var o=s;
+ if(o.indexOf('Emaar Muscat United in Al Khuwair')>-1&&o.length<340)return 'Emaar Muscat United in Al Khuwair — we sell, buy, rent and manage properties across Muscat’s neighbourhoods, guiding you from your first enquiry to handing over the keys.';
+ if(o.indexOf('Browse listings with photos, swipe a property photo to see more')>-1)return 'Browse listings with photos, swipe a property photo to see more, and tap “Browse property” to open its details page.';
+ var P=[['keys. to handing over the keys.','keys.'],['from172reviews','from 172 reviews'],['4.9from172reviews','4.9 from 172 reviews'],['4.9from','4.9 from'],['rated4.9from172Google','rated 4.9 from 172 Google reviews'],['rated4.9','rated 4.9 '],['172Google','172 Google'],['Your area not listed?Contact Us','Your area not listed? Contact us'],['—EMAAR','— EMAAR'],['العربيةية','العربية'],['Search for on or property','Search for an area or property']];
+ P.forEach(function(p){o=o.split(p[0]).join(p[1]);});return o;}
+function fix(){if(!document.body||!en())return;
+ var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nodes=[],n;while(n=w.nextNode())nodes.push(n);
+ nodes.forEach(function(t){var c=clean(t.nodeValue);if(c!==t.nodeValue)t.nodeValue=c;});}
+var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv);},900);
+document.addEventListener('click',function(){var j=0,iv2=setInterval(function(){fix();if(++j>8)clearInterval(iv2);},700);},true);
+})();
