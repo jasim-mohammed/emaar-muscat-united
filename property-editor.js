@@ -100,3 +100,48 @@ function box(){if(document.getElementById('emuSignup')||localStorage.getItem('em
   })}).catch(function(e){msg.textContent='Error: '+e.message});
  });}
 setInterval(box,1500);box();})();
+/* Robust sign-in: premium.js rebuilds the login form, so the original #go
+   handler can be lost. Capture Sign in / دخول clicks, show clear errors. */
+;(function(){'use strict';if(!/admin/.test(location.pathname))return;
+var SB='https://klumiektwcgwrlkaebsx.supabase.co';
+function msgEl(btn){var m=document.getElementById('emuLoginMsg');
+ if(!m){m=document.createElement('p');m.id='emuLoginMsg';m.setAttribute('role','alert');
+ m.style.cssText='margin:12px 0;padding:12px;border-radius:12px;background:#fff3cd;color:#5b4300;font-weight:700;line-height:1.7';
+ btn.parentNode.insertBefore(m,btn.nextSibling);}return m;}
+function key(){var k=localStorage.getItem('emu_supabase_anon');if(k)return Promise.resolve(k);
+ return fetch('/connect.js').then(function(r){return r.text()}).then(function(t){
+  var m=/sb_publishable_[A-Za-z0-9_-]+/.exec(t);if(m)localStorage.setItem('emu_supabase_anon',m[0]);return m?m[0]:'';});}
+document.addEventListener('click',function(e){
+ var btn=e.target.closest?e.target.closest('button'):null;if(!btn)return;
+ var txt=(btn.textContent||'').trim();
+ if(!/^(Sign in|دخول|تسجيل الدخول)$/.test(txt))return;
+ e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+ var emails=document.querySelectorAll('input[type=email]'),passes=document.querySelectorAll('input[type=password]');
+ var email=emails[0]?emails[0].value.trim():'',pass=passes[0]?passes[0].value:'';
+ var m=msgEl(btn);
+ if(!email||!pass){m.textContent='أدخل البريد وكلمة المرور. Enter email and password.';return;}
+ btn.disabled=true;var old=btn.textContent;btn.textContent='جارٍ الدخول… Signing in…';
+ m.textContent='جارٍ التحقق… Checking…';
+ key().then(function(k){
+  if(!k)throw new Error('Supabase key could not be loaded / تعذر تحميل مفتاح Supabase');
+  return fetch(SB+'/auth/v1/token?grant_type=password',{method:'POST',
+   headers:{apikey:k,'Content-Type':'application/json'},
+   body:JSON.stringify({email:email,password:pass})});
+ }).then(function(r){return r.text().then(function(t){var j={};try{j=JSON.parse(t)}catch(x){}
+  if(!r.ok||!j.access_token)throw new Error((j.msg||j.message||j.error_description||t||('HTTP '+r.status)));
+  localStorage.setItem('emu-tok',j.access_token);
+  m.textContent='تم الدخول بنجاح، جارٍ فتح اللوحة… Signed in, opening dashboard…';
+  setTimeout(function(){location.reload()},600);
+ });}).catch(function(err){
+  btn.disabled=false;btn.textContent=old;
+  m.textContent='تعذر الدخول: '+err.message+' — تحقق من كلمة المرور أو وثّق البريد. Sign-in failed: '+err.message;
+ });
+},true);
+document.addEventListener('keydown',function(e){
+ if(e.key!=='Enter')return;var t=e.target;
+ if(t&&t.type==='password'&&!document.getElementById('emuSignup')||t&&t.type==='password'){
+  var btns=[].slice.call(document.querySelectorAll('button')).filter(function(b){return /^(Sign in|دخول|تسجيل الدخول)$/.test((b.textContent||'').trim())});
+  if(btns[0]&&t===document.querySelector('input[type=password]')){e.preventDefault();btns[0].click();}
+ }
+},true);
+})();
