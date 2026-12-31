@@ -311,3 +311,5 @@ document.querySelectorAll('article').forEach(function(a){if(/OMR/.test(a.textCon
 }
 setInterval(fix,1200);setTimeout(fix,900);
 })();
+
+(function(){function fix(){if(!/تسجيل الخروج|Log out/.test(document.body.textContent))return;document.querySelectorAll('img').forEach(function(img){var el=img;for(var i=0;i<5&&el.parentElement;i++){el=el.parentElement;if(/SECURE OWNER|دخول آمن/.test(el.textContent)&&el.textContent.length<300){el.style.display='none';break;}}});}setInterval(fix,1200);setTimeout(fix,1000);})();
