@@ -242,3 +242,33 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 document.addEventListener('click',function(){[80,400,1000].forEach(function(ms){setTimeout(run,ms);});},true);
 new MutationObserver(function(){if(document.querySelector('input[type="password"]')&&!document.querySelector('.login-shell'))run();}).observe(document.documentElement,{childList:true,subtree:true});
 })();
+/* v11: logout button only after sign-in, translated خروج/Logout. */
+(function(){
+if(window.__emuOut11)return;window.__emuOut11=1;
+function en(){var d=document.documentElement;return d.dir==='ltr'||/^en/i.test(d.lang||'');}
+function signedIn(){
+ var pw=document.querySelector('input[type="password"]');
+ if(pw){var card=pw.closest('.card')||pw;var r=card.getBoundingClientRect();
+  var login=document.getElementById('login');
+  if(login&&getComputedStyle(login).display==='none')return true;
+  if(r.width>0&&r.height>0&&getComputedStyle(card).display!=='none'&&getComputedStyle(card).visibility!=='hidden')return false;
+ }
+ try{return !!localStorage.getItem('emu-tok');}catch(e){return false;}
+}
+function paint(){
+ var out=document.getElementById('out');if(!out)return;
+ var label=en()?'Logout':'خروج';
+ if(out.textContent.trim()!==label)out.textContent=label;
+ if(out.getAttribute('aria-label')!==label)out.setAttribute('aria-label',label);
+ var show=signedIn();
+ var disp=show?'':'none';if(out.style.display!==disp)out.style.display=disp;
+ var ah=show?'false':'true';if(out.getAttribute('aria-hidden')!==ah)out.setAttribute('aria-hidden',ah);
+ if(show)out.removeAttribute('tabindex');else out.setAttribute('tabindex','-1');
+}
+function run(){paint();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+[150,500,1200,2600].forEach(function(ms){setTimeout(run,ms);});
+setInterval(run,1200);
+document.addEventListener('click',function(){[60,350,900,1800].forEach(function(ms){setTimeout(run,ms);});},true);
+new MutationObserver(function(){run();}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['style','dir','lang','class']});
+})();
