@@ -171,7 +171,7 @@ document.addEventListener('click',function(){var j=0,iv2=setInterval(function(){
 /* v9: premium owner/staff login with Muttrah Corniche landmark (Andrew Moore, CC BY-SA 2.0, Wikimedia Commons). */
 (function(){
 if(window.__emuLogin9)return;window.__emuLogin9=1;
-var IMG='https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Desert_Dusk_I._Muttrah_Corniche.jpg/1600px-Desert_Dusk_I._Muttrah_Corniche.jpg';
+var IMG='https://upload.wikimedia.org/wikipedia/commons/9/96/Desert_Dusk_I._Muttrah_Corniche.jpg';
 function en(){var d=document.documentElement;return d.dir==='ltr'||/^en/i.test(d.lang||'');}
 function T(){return en()?{landmark:'Muttrah Corniche',place:'Muscat, Oman',credit:'Photo: Andrew Moore · CC BY-SA 2.0 · Wikimedia Commons',welcome:'Welcome back',sub:'Sign in to manage properties, clients and bookings.',email:'Email address',pass:'Password',show:'Show password',hide:'Hide password',forgot:'Forgot your password?',forgotMsg:'To reset your password, please contact the platform administrator.',secure:'Secure owner / staff access',err:'Please enter a valid email and your password.'}:{landmark:'كورنيش مطرح',place:'مسقط، سلطنة عمان',credit:'الصورة: Andrew Moore · CC BY-SA 2.0 · ويكيميديا كومنز',welcome:'مرحبًا بعودتك',sub:'سجّل الدخول لإدارة العقارات والعملاء والحجوزات.',email:'البريد الإلكتروني',pass:'كلمة المرور',show:'إظهار كلمة المرور',hide:'إخفاء كلمة المرور',forgot:'نسيت كلمة المرور؟',forgotMsg:'لإعادة تعيين كلمة المرور، تواصل مع مسؤول المنصة.',secure:'دخول آمن للمالك / الموظف',err:'يرجى إدخال بريد إلكتروني صحيح وكلمة المرور.'};}
 function build(){
