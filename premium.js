@@ -151,3 +151,20 @@ function fix(){if(!document.body||!en())return;
 var k=0,iv=setInterval(function(){fix();if(++k>20)clearInterval(iv);},900);
 document.addEventListener('click',function(){var j=0,iv2=setInterval(function(){fix();if(++j>8)clearInterval(iv2);},700);},true);
 })();
+/* v8: last concatenated-string fixes, element-level for split nodes. */
+(function(){
+if(window.__emuFix8)return;window.__emuFix8=1;
+function en(){var d=document.documentElement;return d.dir==='ltr'||/^en/i.test(d.lang||'');}
+var P=[['From172reviews','From 172 reviews'],['4.9From172reviews','4.9 from 172 reviews'],['from172reviews','from 172 reviews'],['rated4.9From172Google','rated 4.9 from 172 Google reviews'],['rated4.9from172Google','rated 4.9 from 172 Google reviews'],['Your area not listed?Contact Us','Your area not listed? Contact us'],['—EMAAR','— EMAAR'],['or form Request a property: Area Search for.','Call us or send the property request form: the type, area and specifications you are looking for.'],['From with photos and details guiding you in on.','We show you suitable options with photos and details, and accompany you to in-person viewings.'],['Tell us Search forand your request reaches the company on WhatsApp directly.','Tell us what you are looking for and your request reaches the company on WhatsApp.'],['Rate us / Rate us','Rate us']];
+function fix(){if(!document.body||!en())return;
+ document.querySelectorAll('p,span,div,li,small,strong,b,article,footer,section').forEach(function(el){
+  if(el.children.length>3)return;var t=el.textContent;if(!t||t.length>220)return;var o=t;
+  P.forEach(function(p){o=o.split(p[0]).join(p[1]);});
+  if(o!==t&&el.children.length===0)el.textContent=o;
+ });
+ var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nodes=[],n;while(n=w.nextNode())nodes.push(n);
+ nodes.forEach(function(t){var o=t.nodeValue;P.forEach(function(p){o=o.split(p[0]).join(p[1]);});if(o!==t.nodeValue)t.nodeValue=o;});
+}
+var k=0,iv=setInterval(function(){fix();if(++k>25)clearInterval(iv);},900);
+document.addEventListener('click',function(){var j=0,iv2=setInterval(function(){fix();if(++j>10)clearInterval(iv2);},700);},true);
+})();
