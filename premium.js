@@ -28,3 +28,54 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 var n=0,t=setInterval(function(){tagLang();videos();if(++n>12)clearInterval(t);},700);
 new MutationObserver(function(){tagLang();videos();}).observe(document.documentElement,{childList:true,subtree:true});
 })();
+/* Clean saved-language load + photographic area tiles (Unsplash-licensed, illustrative). */
+(function(){
+if(window.__emuFix4)return;window.__emuFix4=1;
+var FIX=[
+['Search for on or property in Muscat','Search for an area or property in Muscat'],
+['in Muscat — main','Emaar Muscat United — home'],['Muscat sea on','Muscat coastline'],
+['in luxury with pool on','Luxury villa with pool'],['in modern with pool on','Modern villa with pool'],
+['with view on','Apartment with sea view'],['Towers residential modern','Luxury residential towers'],
+['modern on','Modern apartment'],['Browse on','Browse property'],['on for rent','For rent'],['on for sale','For sale'],
+['from172reviews','from 172 reviews'],['172reviews','172 reviews'],['from172','from 172'],['4.9from','4.9 from'],
+['Emaar Muscat United in Al Khuwair — we sell, buy, rent and manage properties across Muscat’s neighbourhoods, guiding you from your first enquiry','Emaar Muscat United in Al Khuwair — we sell, buy, rent and manage properties across Muscat’s neighbourhoods, guiding you from your first enquiry to handing over the keys.']];
+function clean(s){if(!s)return s;var o=s;FIX.forEach(function(p){o=o.split(p[0]).join(p[1]);});
+o=o.replace(/\bBrowse on\b/g,'Browse property').replace(/\bon for (rent|sale)\b/gi,function(m,g){return 'For '+g.toLowerCase();});
+return o;}
+function lang(){try{return localStorage.getItem('emu-lang')||document.documentElement.lang||'ar';}catch(e){return 'ar';}}
+var busy=false;
+function fix(){
+ if(busy||!document.body)return;busy=true;
+ var en=lang()==='en';
+ document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';
+ if(en){
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nodes=[],n;
+  while(n=w.nextNode())nodes.push(n);
+  nodes.forEach(function(t){var c=clean(t.nodeValue);if(c!==t.nodeValue)t.nodeValue=c;});
+  document.querySelectorAll('[placeholder],[aria-label],[alt],[title]').forEach(function(el){
+   ['placeholder','aria-label','alt','title'].forEach(function(a){var v=el.getAttribute(a);if(v){var c=clean(v);if(c!==v)el.setAttribute(a,c);}});});
+ }
+ var cap=document.getElementById('emu-area-note');
+ if(cap){var ct=en?'Area photos are illustrative.':'صور المناطق توضيحية.';if(cap.textContent!==ct)cap.textContent=ct;}
+ busy=false;
+}
+var AREAS=['photo-1613490493576-7fde63acd811','photo-1545324418-cc1a3fa10c00','photo-1600596542815-ffad4c1539a9','photo-1507525428034-b723cf961d3e','photo-1512917774080-9991f1c4c750','photo-1600607687939-ce8a6c25118c','photo-1449824913935-59a10b8d2000','photo-1560448204-e02f11c3d0e2'];
+function areas(){
+ var tiles=document.querySelectorAll('.area');if(!tiles.length)return;
+ tiles.forEach(function(t,i){
+  if(t.querySelector('img.area-img'))return;
+  var img=document.createElement('img');img.className='area-img';img.loading='lazy';img.alt='';img.setAttribute('aria-hidden','true');
+  img.src='https://images.unsplash.com/'+AREAS[i%AREAS.length]+'?auto=format&fit=crop&w=900&q=70';
+  t.insertBefore(img,t.firstChild);
+ });
+ if(!document.getElementById('emu-area-note')&&tiles[0].parentNode){
+  var p=document.createElement('p');p.id='emu-area-note';p.className='emu-area-note';
+  tiles[0].parentNode.insertAdjacentElement('afterend',p);
+ }
+}
+function run(){areas();fix();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+[150,500,1200,2600,4500].forEach(function(ms){setTimeout(run,ms);});
+var deb;new MutationObserver(function(){clearTimeout(deb);deb=setTimeout(run,250);}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+document.addEventListener('click',function(){[60,350,900].forEach(function(ms){setTimeout(run,ms);});},true);
+})();
