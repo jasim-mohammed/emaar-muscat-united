@@ -168,3 +168,77 @@ function fix(){if(!document.body||!en())return;
 var k=0,iv=setInterval(function(){fix();if(++k>25)clearInterval(iv);},900);
 document.addEventListener('click',function(){var j=0,iv2=setInterval(function(){fix();if(++j>10)clearInterval(iv2);},700);},true);
 })();
+/* v9: premium owner/staff login with Muttrah Corniche landmark (Andrew Moore, CC BY-SA 2.0, Wikimedia Commons). */
+(function(){
+if(window.__emuLogin9)return;window.__emuLogin9=1;
+var IMG='https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Desert_Dusk_I._Muttrah_Corniche.jpg/1600px-Desert_Dusk_I._Muttrah_Corniche.jpg';
+function en(){var d=document.documentElement;return d.dir==='ltr'||/^en/i.test(d.lang||'');}
+function T(){return en()?{landmark:'Muttrah Corniche',place:'Muscat, Oman',credit:'Photo: Andrew Moore · CC BY-SA 2.0 · Wikimedia Commons',welcome:'Welcome back',sub:'Sign in to manage properties, clients and bookings.',email:'Email address',pass:'Password',show:'Show password',hide:'Hide password',forgot:'Forgot your password?',forgotMsg:'To reset your password, please contact the platform administrator.',secure:'Secure owner / staff access',err:'Please enter a valid email and your password.'}:{landmark:'كورنيش مطرح',place:'مسقط، سلطنة عمان',credit:'الصورة: Andrew Moore · CC BY-SA 2.0 · ويكيميديا كومنز',welcome:'مرحبًا بعودتك',sub:'سجّل الدخول لإدارة العقارات والعملاء والحجوزات.',email:'البريد الإلكتروني',pass:'كلمة المرور',show:'إظهار كلمة المرور',hide:'إخفاء كلمة المرور',forgot:'نسيت كلمة المرور؟',forgotMsg:'لإعادة تعيين كلمة المرور، تواصل مع مسؤول المنصة.',secure:'دخول آمن للمالك / الموظف',err:'يرجى إدخال بريد إلكتروني صحيح وكلمة المرور.'};}
+function build(){
+ var pw=document.querySelector('input[type="password"]');if(!pw||document.querySelector('.login-shell'))return;
+ var card=pw.closest('.card')||pw.parentElement;if(!card)return;
+ var email=card.querySelector('input[type="email"],input:not([type="password"])');
+ document.body.classList.add('emu-login');
+ var shell=document.createElement('div');shell.className='login-shell';
+ var fig=document.createElement('figure');fig.className='login-landmark';
+ fig.innerHTML='<img alt="" src="'+IMG+'"><figcaption><span class="lm-eyebrow"></span><strong class="lm-name"></strong><span class="lm-place"></span><small class="lm-credit"></small></figcaption>';
+ card.parentNode.insertBefore(shell,card);shell.appendChild(fig);shell.appendChild(card);
+ card.classList.add('login-card2');
+ var h=card.querySelector('h2,h1');
+ var intro=document.createElement('div');intro.className='login-intro';
+ intro.innerHTML='<span class="login-secure"></span><p class="login-welcome"></p><p class="login-sub"></p>';
+ if(h)h.insertAdjacentElement('afterend',intro);else card.insertBefore(intro,card.firstChild);
+ function field(input,icon,id){
+  if(!input||input.closest('.field'))return;
+  var wrap=document.createElement('div');wrap.className='field';
+  var lab=document.createElement('label');lab.htmlFor=id;lab.className='field-label';lab.dataset.for=id;
+  var box=document.createElement('div');box.className='field-box';
+  var ic=document.createElement('span');ic.className='field-icon';ic.setAttribute('aria-hidden','true');ic.textContent=icon;
+  input.id=id;input.setAttribute('aria-describedby','login-status');
+  input.parentNode.insertBefore(wrap,input);wrap.appendChild(lab);wrap.appendChild(box);box.appendChild(ic);box.appendChild(input);
+ }
+ if(email){email.type='email';email.autocomplete='username';email.inputMode='email';email.required=true;field(email,'✉','emu-email');}
+ pw.autocomplete='current-password';pw.required=true;field(pw,'🔒','emu-password');
+ var box=pw.closest('.field-box');
+ var eye=document.createElement('button');eye.type='button';eye.className='eye-btn';eye.textContent='👁';
+ eye.addEventListener('click',function(){var show=pw.type==='password';pw.type=show?'text':'password';eye.textContent=show?'🙈':'👁';eye.setAttribute('aria-label',show?T().hide:T().show);eye.setAttribute('aria-pressed',show?'true':'false');pw.focus();});
+ if(box)box.appendChild(eye);
+ var btn=[].slice.call(card.querySelectorAll('button')).filter(function(b){return b!==eye;})[0];
+ if(btn)btn.classList.add('login-btn');
+ var row=document.createElement('div');row.className='login-row';
+ var forgot=document.createElement('button');forgot.type='button';forgot.className='forgot-btn';
+ var status=document.createElement('p');status.id='login-status';status.className='login-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+ forgot.addEventListener('click',function(){status.textContent=T().forgotMsg;status.className='login-status info';});
+ row.appendChild(forgot);
+ if(btn){btn.insertAdjacentElement('beforebegin',row);btn.insertAdjacentElement('afterend',status);}
+ if(btn)btn.addEventListener('click',function(){
+  var bad=!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)||!pw.value;
+  [email,pw].forEach(function(i){if(i)i.setAttribute('aria-invalid',bad?'true':'false');});
+  if(bad){status.textContent=T().err;status.className='login-status error';card.classList.remove('shake');void card.offsetWidth;card.classList.add('shake');}
+ });
+ [email,pw].forEach(function(i){if(i)i.addEventListener('input',function(){i.setAttribute('aria-invalid','false');if(status.className.indexOf('error')>-1){status.textContent='';status.className='login-status';}});});
+ window.__emuLoginPaint=function(){
+  var t=T();
+  fig.querySelector('.lm-eyebrow').textContent=t.secure;
+  fig.querySelector('.lm-name').textContent=t.landmark;
+  fig.querySelector('.lm-place').textContent=t.place;
+  fig.querySelector('.lm-credit').textContent=t.credit;
+  fig.querySelector('img').alt=t.landmark+' — '+t.place;
+  intro.querySelector('.login-secure').textContent='◆ '+t.secure;
+  intro.querySelector('.login-welcome').textContent=t.welcome;
+  intro.querySelector('.login-sub').textContent=t.sub;
+  var le=card.querySelector('label[data-for="emu-email"]');if(le)le.textContent=t.email;
+  var lp=card.querySelector('label[data-for="emu-password"]');if(lp)lp.textContent=t.pass;
+  if(email)email.placeholder='name@example.com';
+  pw.placeholder='••••••••';
+  eye.setAttribute('aria-label',pw.type==='password'?t.show:t.hide);
+  forgot.textContent=t.forgot;
+ };
+ window.__emuLoginPaint();
+}
+function run(){build();if(window.__emuLoginPaint)window.__emuLoginPaint();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+[300,900,2000].forEach(function(ms){setTimeout(run,ms);});
+document.addEventListener('click',function(){[80,400,1000].forEach(function(ms){setTimeout(run,ms);});},true);
+new MutationObserver(function(){if(document.querySelector('input[type="password"]')&&!document.querySelector('.login-shell'))run();}).observe(document.documentElement,{childList:true,subtree:true});
+})();
