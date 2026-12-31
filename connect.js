@@ -32,3 +32,6 @@
 
 ;(function(){var l=document.querySelector('link[href^="/premium.css"]');if(l)l.href='/premium.css?v=12';var s=document.createElement('script');s.src='/premium.js?v=12';s.defer=true;document.head.appendChild(s);})();
 
+
+;(function(){if(document.querySelector('script[src^="/video-tour.js"]'))return;var s=document.createElement('script');s.src='/video-tour.js?v=1';s.defer=true;document.head.appendChild(s);})();
+
