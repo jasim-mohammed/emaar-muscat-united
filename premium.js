@@ -272,3 +272,32 @@ setInterval(run,1200);
 document.addEventListener('click',function(){[60,350,900,1800].forEach(function(ms){setTimeout(run,ms);});},true);
 new MutationObserver(function(){run();}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['style','dir','lang','class']});
 })();
+/* v12: mobile declutter - lang label always visible, hide stacked fixed bars on phones. */
+(function(){
+if(window.__emuMob12)return;window.__emuMob12=1;
+function en(){var d=document.documentElement;return d.dir==='ltr'||/^en/i.test(d.lang||'');}
+function paint(){
+ document.querySelectorAll('button,a').forEach(function(el){
+  var t=(el.textContent||'').trim();
+  var fixed=false;try{fixed=getComputedStyle(el).position==='fixed';}catch(e){}
+  if(fixed&&/^(EN|AR|العربية|English)?$/.test(t)&&el.classList.contains('emu-lang')){
+   var want=en()?'العربية':'EN';if(t!==want)el.textContent=want;
+   el.setAttribute('aria-label',en()?'Switch to Arabic':'التبديل إلى الإنجليزية');
+  }
+ });
+ document.querySelectorAll('body *').forEach(function(el){
+  if(el.children.length>6)return;
+  var cs;try{cs=getComputedStyle(el);}catch(e){return;}
+  if(cs.position!=='fixed')return;
+  var t=(el.textContent||'').trim();if(!t||t.length>120)return;
+  if(/نموذج الطلب|رفع الإيصال|قيّمنا|قيمنا|Rate us|Request form|Upload receipt/i.test(t))el.classList.add('emu-hide-mobile');
+  if(/دخول المالك|Owner login/i.test(t))el.classList.add('emu-hide-mobile');
+  if(/اطلب عقارك|Request your property/i.test(t)&&el.tagName!=='A')el.classList.add('emu-hide-mobile');
+ });
+}
+function run(){paint();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+[200,700,1600,3200].forEach(function(ms){setTimeout(run,ms);});
+setInterval(run,2000);
+document.addEventListener('click',function(){[80,450,1100].forEach(function(ms){setTimeout(run,ms);});},true);
+})();
