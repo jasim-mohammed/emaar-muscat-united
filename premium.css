@@ -41,3 +41,45 @@ header.top .brand,header.top .brand b{color:var(--cream)!important}
 body:has(input[type="password"]) .card{max-width:520px;margin:7vh auto!important}
 .area{position:relative!important;isolation:isolate;color:#f7f1e5!important;text-align:start}.area img.area-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:brightness(.62) saturate(1.05);transition:transform .8s cubic-bezier(.2,.7,.2,1)}.area:hover img.area-img{transform:scale(1.06)}.area::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(3,15,29,.08),rgba(3,15,29,.72))}.area>*{position:relative;z-index:1}.emu-area-note{color:var(--mut);font-size:.78rem;margin:14px 2px 0;letter-spacing:.02em}
 @media(max-width:640px){.area{min-height:190px!important}}
+/* Premium login: Muttrah Corniche split layout */
+body.emu-login{background:linear-gradient(160deg,#04121f,#071a2e 55%,#0a2742)!important;min-height:100svh}
+body.emu-login header.bar,body.emu-login .topbar{background:transparent!important;border:0!important}
+.login-shell{display:grid;grid-template-columns:1.15fr .85fr;gap:0;max-width:1120px;margin:clamp(18px,4vh,44px) auto;padding-inline:clamp(14px,3vw,32px);align-items:stretch;animation:loginIn .7s cubic-bezier(.2,.7,.2,1)}
+@keyframes loginIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.login-landmark{position:relative;margin:0;min-height:620px;border-radius:28px 0 0 28px;overflow:hidden;box-shadow:0 34px 80px rgba(0,0,0,.45)}
+[dir=rtl] .login-landmark{border-radius:0 28px 28px 0}
+.login-landmark img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.login-landmark::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,17,31,.06) 40%,rgba(4,17,31,.72))}
+.login-landmark figcaption{position:absolute;z-index:1;inset-inline:28px;bottom:26px;color:#f7f1e5;display:flex;flex-direction:column;gap:4px;text-align:start}
+.lm-eyebrow{font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:#e6c87a;font-weight:600}
+.lm-name{font-family:'Thmanyah Serif Display',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:500;line-height:1.15;text-shadow:0 4px 24px rgba(0,0,0,.5)}
+.lm-place{color:rgba(247,241,229,.9);font-size:1rem}
+.lm-credit{color:rgba(247,241,229,.62);font-size:.66rem;margin-top:8px}
+.login-card2{margin:0!important;max-width:none!important;border-radius:0 28px 28px 0!important;background:rgba(251,248,241,.98)!important;padding:clamp(30px,4.5vw,52px)!important;display:flex;flex-direction:column;justify-content:center;box-shadow:0 34px 80px rgba(0,0,0,.45)!important}
+[dir=rtl] .login-card2{border-radius:28px 0 0 28px!important}
+.login-card2 h2{font-size:clamp(1.7rem,3vw,2.3rem);color:var(--navy);margin:0 0 6px;line-height:1.3}
+.login-secure{color:#9a7a2e;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+.login-welcome{font-family:'Thmanyah Serif Display',serif;font-size:1.35rem;color:var(--navy);margin:14px 0 4px}
+.login-sub{color:var(--mut);line-height:1.85;margin:0 0 26px;font-weight:300}
+.field{margin-bottom:18px;text-align:start}
+.field-label{display:block;font-size:.82rem;font-weight:600;color:var(--navy);margin-bottom:8px}
+.field-box{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid rgba(7,26,46,.16);border-radius:16px;padding-inline:14px;transition:border-color .25s,box-shadow .25s}
+.field-box:focus-within{border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,162,75,.18)}
+.field-box:has(input[aria-invalid=true]){border-color:#c0392b;box-shadow:0 0 0 4px rgba(192,57,43,.12)}
+.field-icon{font-size:1rem;opacity:.75;flex:none}
+.field-box input{flex:1;border:0!important;outline:0!important;background:transparent!important;padding:15px 0!important;font-size:1rem;color:var(--ink);min-width:0}
+.field-box input::placeholder{color:#9aa7b5}
+.eye-btn{flex:none;background:transparent;border:0;cursor:pointer;font-size:1.05rem;padding:8px;border-radius:10px;line-height:1}
+.eye-btn:hover{background:rgba(201,162,75,.14)}
+.login-row{display:flex;justify-content:flex-end;margin:-4px 0 18px}
+.forgot-btn{background:none;border:0;color:#8a6d24;font:600 .85rem 'Thmanyah Sans',sans-serif;cursor:pointer;padding:6px 2px;text-decoration:underline;text-underline-offset:4px}
+.forgot-btn:hover{color:var(--navy)}
+.login-btn{width:100%;border:0;border-radius:999px!important;background:linear-gradient(135deg,#e6c87a,#c9a24b)!important;color:#04121f!important;font:700 1.05rem 'Thmanyah Sans',sans-serif!important;padding:16px!important;cursor:pointer;box-shadow:0 16px 34px rgba(201,162,75,.35);transition:transform .25s,box-shadow .25s}
+.login-btn:hover{transform:translateY(-2px);box-shadow:0 22px 42px rgba(201,162,75,.42)}
+.login-btn:active{transform:translateY(0)}
+.login-status{min-height:1.4em;margin:14px 0 0;font-size:.88rem;line-height:1.7;text-align:start}
+.login-status.error{color:#b03024}.login-status.info{color:#31597e}
+.shake{animation:loginShake .4s}
+@keyframes loginShake{0%,100%{transform:none}25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+@media(max-width:820px){.login-shell{grid-template-columns:1fr;margin-top:10px}.login-landmark{min-height:240px;border-radius:24px 24px 0 0!important}.lm-name{font-size:1.9rem}.login-card2{border-radius:0 0 24px 24px!important;padding:28px 22px 34px!important}.login-sub{margin-bottom:20px}}
+@media(prefers-reduced-motion:reduce){.login-shell,.shake{animation:none}}
