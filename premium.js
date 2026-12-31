@@ -308,3 +308,6 @@ function fix(){var want=lang()==='en'?'\u0627\u0644\u0639\u0631\u0628\u064a\u062
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#emu-lang-btn,.emu-lang');if(!b)return;var next=lang()==='en'?'ar':'en';try{localStorage.setItem('emu_lang',next);localStorage.setItem('emu-lang',next);}catch(err){}setTimeout(fix,0);setTimeout(fix,120);},true);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);fix();[50,300,900,2000].forEach(function(ms){setTimeout(fix,ms);});
 new MutationObserver(function(){fix();}).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['lang','dir']});})();
+
+try{var __l=localStorage.getItem('emu_lang');if(__l==='en'||__l==='ar')localStorage.setItem('emu-lang',__l);}catch(e){}
+
