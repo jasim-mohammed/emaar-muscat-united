@@ -106,3 +106,33 @@ function fix(){
 var deb;new MutationObserver(function(){clearTimeout(deb);deb=setTimeout(fix,300);}).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-label','placeholder','alt','title']});
 document.addEventListener('click',function(){[80,400,1000].forEach(function(ms){setTimeout(fix,ms);});},true);
 })();
+/* v6: detect English from dir/lang/storage; final clean-up of all observed garbles. */
+(function(){
+if(window.__emuFix6)return;window.__emuFix6=1;
+function en(){var d=document.documentElement;return d.dir==='ltr'||/^en/i.test(d.lang||'');}
+function clean(s){
+ if(!s)return s;var o=s;
+ if(o.indexOf('Emaar Muscat United in Al Khuwair')>-1&&o.length<260)return 'Emaar Muscat United in Al Khuwair — we sell, buy, rent and manage properties across Muscat’s neighbourhoods, guiding you from your first enquiry to handing over the keys.';
+ if(o.indexOf('Browse Photos on property')>-1||o.indexOf('Browse listings with photos, swipe a property photo to see more, and tap Browse property for its det')>-1)return 'Browse listings with photos, swipe a property photo to see more, and tap “Browse property” to open its details page.';
+ if(o.indexOf('or form Request property')>-1||o.indexOf('Call us or send the property request form')>-1)return 'Call us or send the property request form: the type, area and specifications you are looking for.';
+ if(o.indexOf('from Photos Details in on')>-1||o.indexOf('List a from with photos')>-1)return 'We show you suitable options with photos and details, and accompany you to in-person viewings.';
+ if(o.indexOf('Tell us Search for Your request')>-1)return 'Tell us what you are looking for and your request reaches the company on WhatsApp.';
+ var P=[['العربيةية','العربية'],['from172reviews','from 172 reviews'],['From172reviews','From 172 reviews'],['4.9from172reviews','4.9 from 172 reviews'],['4.9from','4.9 from'],['rated4.9from172Google','rated 4.9 from 172 Google reviews'],['rated4.9','rated 4.9 '],['172Google','172 Google'],['navigation main','Main navigation'],['Your area not listed?Contact Us','Your area not listed? Contact us'],['—EMAAR','— EMAAR'],['Muscat finest neighbourhoods','Muscat’s finest neighbourhoods'],['Search for on or property','Search for an area or property'],['Browse on','Browse property'],['on for rent','For rent'],['on for sale','For sale'],['Muscat sea on','Muscat coastline'],['in luxury with pool on','Luxury villa with pool'],['in modern with pool on','Modern villa with pool'],['with view on','Apartment with sea view'],['Towers residential modern','Luxury residential towers'],['modern on','Modern apartment']];
+ P.forEach(function(p){o=o.split(p[0]).join(p[1]);});
+ return o;
+}
+var busy=false;
+function fix(){
+ if(busy||!document.body||!en())return;busy=true;
+ document.documentElement.lang='en';document.documentElement.dir='ltr';
+ var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nodes=[],n;
+ while(n=w.nextNode())nodes.push(n);
+ nodes.forEach(function(t){var c=clean(t.nodeValue);if(c!==t.nodeValue)t.nodeValue=c;});
+ document.querySelectorAll('[placeholder],[aria-label],[alt],[title]').forEach(function(el){
+  ['placeholder','aria-label','alt','title'].forEach(function(a){var v=el.getAttribute(a);if(!v)return;var c=(a==='aria-label'&&v.trim()==='in')?'Filter properties':clean(v);if(c!==v)el.setAttribute(a,c);});});
+ busy=false;
+}
+[50,200,600,1400,2800,5000].forEach(function(ms){setTimeout(fix,ms);});
+var deb;new MutationObserver(function(){clearTimeout(deb);deb=setTimeout(fix,300);}).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-label','placeholder','alt','title','dir','lang']});
+document.addEventListener('click',function(){[80,400,1000,2000].forEach(function(ms){setTimeout(fix,ms);});},true);
+})();
