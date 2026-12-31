@@ -79,3 +79,30 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 var deb;new MutationObserver(function(){clearTimeout(deb);deb=setTimeout(run,250);}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
 document.addEventListener('click',function(){[60,350,900].forEach(function(ms){setTimeout(run,ms);});},true);
 })();
+/* v5: remaining garbled-string corrections on saved-English load. */
+(function(){
+if(window.__emuFix5)return;window.__emuFix5=1;
+function en(){try{return localStorage.getItem('emu-lang')==='en';}catch(e){return false;}}
+function clean(s){
+ if(!s)return s;var o=s;
+ if(o.indexOf('in Al Khuwair — we sell')>-1&&o.length<240)return 'Emaar Muscat United in Al Khuwair — we sell, buy, rent and manage properties across Muscat’s neighbourhoods, guiding you from your first enquiry to handing over the keys.';
+ if(o.indexOf('Browse Photos on property')>-1)return 'Browse listings with photos, swipe a property photo to see more, and tap “Browse property” to open its details page.';
+ if(o.indexOf('Call us or send the property request form')>-1)return 'Call us or send the property request form: the type, area and specifications you are looking for.';
+ if(o.indexOf('List a from with photos')>-1||o.indexOf('from with photos and details, and accompany')>-1)return 'We show you suitable options with photos and details, and accompany you to in-person viewings.';
+ o=o.split('العربيةية').join('العربية').split('From172reviews').join('From 172 reviews').split('4.9From').join('4.9 from').split('rated4.9').join('rated 4.9 ').split('From172Google').join('from 172 Google').split('172Google').join('172 Google').split('Muscat — main').join('Emaar Muscat United — home').split('Muscat - main').join('Emaar Muscat United — home').split('Management Properties').join('Property management').split('Selling Properties').join('Selling properties').split('Buying Properties').join('Buying properties');
+ return o;
+}
+var busy=false;
+function fix(){
+ if(busy||!document.body||!en())return;busy=true;
+ var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),nodes=[],n;
+ while(n=w.nextNode())nodes.push(n);
+ nodes.forEach(function(t){var c=clean(t.nodeValue);if(c!==t.nodeValue)t.nodeValue=c;});
+ document.querySelectorAll('[placeholder],[aria-label],[alt],[title]').forEach(function(el){
+  ['placeholder','aria-label','alt','title'].forEach(function(a){var v=el.getAttribute(a);if(!v)return;var c=(a==='aria-label'&&v.trim()==='in')?'Filter properties':clean(v);if(c!==v)el.setAttribute(a,c);});});
+ busy=false;
+}
+[100,400,1000,2200,4000].forEach(function(ms){setTimeout(fix,ms);});
+var deb;new MutationObserver(function(){clearTimeout(deb);deb=setTimeout(fix,300);}).observe(document.documentElement,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-label','placeholder','alt','title']});
+document.addEventListener('click',function(){[80,400,1000].forEach(function(ms){setTimeout(fix,ms);});},true);
+})();
