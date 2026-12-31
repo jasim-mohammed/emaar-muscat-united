@@ -278,3 +278,16 @@ document.querySelectorAll('article').forEach(function(a){var h=a.querySelector('
 }
 setInterval(fix,1200);setTimeout(fix,600);
 })();
+
+(function(){
+function lang(){var l='';try{l=localStorage.getItem('emu-lang')||'';}catch(e){}return (l||document.documentElement.lang||'ar').indexOf('en')===0?'en':'ar';}
+function fix(){
+if(!document.getElementById('df-style3')){var st=document.createElement('style');st.id='df-style3';st.textContent='#app>*{max-width:none!important;width:100%!important;margin-inline:0!important}.card{width:100%!important;max-width:none!important}#emuSbUrl,#emuSbKey,label:has(>#emuSbUrl),label:has(>#emuSbKey){display:none!important}div:has(>img[alt*="كورنيش"]){display:none!important}';document.head.appendChild(st);}
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);
+ns.forEach(function(n){var p=n.parentElement;if(!p||p.closest('script,style,textarea,input'))return;var s=n.nodeValue;
+if(lang()==='ar'){if(/CRM/.test(s))n.nodeValue=s.replace(/CRM/g,'العملاء');if(/\blead\b/.test(s))n.nodeValue=n.nodeValue.replace(/\blead\b/g,'عميل جاد');}
+if(p.closest('.df-card')&&s.indexOf(' · ')>-1){var parts=s.split(' · ');if(parts.length===2){var a=/[\u0600-\u06FF]/.test(parts[0]),b=/[\u0600-\u06FF]/.test(parts[1]);if(a!==b)n.nodeValue=lang()==='en'?(a?parts[1]:parts[0]):(a?parts[0]:parts[1]);}}
+});
+}
+setInterval(fix,1200);setTimeout(fix,700);
+})();
