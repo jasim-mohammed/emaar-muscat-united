@@ -291,3 +291,5 @@ if(p.closest('.df-card')&&s.indexOf(' · ')>-1){var parts=s.split(' · ');if(par
 }
 setInterval(fix,1200);setTimeout(fix,700);
 })();
+
+(function(){function fix(){if(!document.getElementById('df-style4')){var st=document.createElement('style');st.id='df-style4';st.textContent='#app section:has(img[alt*="كورنيش"]),#app div:has(>div>img[alt*="كورنيش"]){display:none!important}';document.head.appendChild(st);}document.querySelectorAll('.df-chip').forEach(function(c){if(c.textContent.length>48)c.textContent=c.textContent.slice(0,48)+'…';});}setInterval(fix,1200);setTimeout(fix,800);})();
