@@ -30,3 +30,5 @@
 
 ;(function(){var s=document.createElement('script');s.src='/premium.js?v=6';s.defer=true;document.head.appendChild(s);})();
 
+;(function(){var s=document.createElement('script');s.src='/premium.js?v=7';s.defer=true;document.head.appendChild(s);})();
+
