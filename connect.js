@@ -38,3 +38,6 @@
 
 ;(function(){if(document.querySelector('script[src^="/property-data.js"]'))return;var s=document.createElement('script');s.src='/property-data.js?v=1';s.defer=true;document.head.appendChild(s);})();
 
+
+;(function(){var s=document.createElement('script');s.src='/trust.js?v=1';s.defer=true;document.head.appendChild(s);})();
+
